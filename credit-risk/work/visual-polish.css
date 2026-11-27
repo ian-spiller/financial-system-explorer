@@ -1,0 +1,74 @@
+/* Shared editorial finish. Mathematical layouts and chart scales stay local. */
+:root{--bg:#0b111b;--panel:#111c2a;--raised:#172637;--line:#2d4054;--radius:18px;--muted:#a5b7ca}
+body{background:radial-gradient(ellipse 900px 650px at 50% -250px,#1a2e43 0,transparent 100%) no-repeat,var(--bg);min-height:100vh;font-size:14px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.shell{max-width:1240px;padding:25px 28px 28px}
+.masthead{padding-bottom:1px}.draft{color:#91a8bd}.brand{letter-spacing:.15em}
+.intro{margin:20px 0 18px;gap:5px}.intro h1{font-size:clamp(24px,2.8vw,32px);font-weight:620;letter-spacing:-.04em}.intro p{display:none}
+.route{display:flex;align-items:center;gap:14px;margin:0 0 27px;padding:0 0 16px;border-color:#31465a}
+.route .route-home{margin:0;padding:8px 10px!important;flex:none;color:#a5b7ca;border:1px solid #2c4155;background:#101c29;font-size:11px!important}
+.route .route-home:hover{border-color:#657f99}.route-steps{flex:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.route-steps button{padding:9px 7px;gap:7px;font-size:11px;white-space:nowrap;min-height:40px}
+.route-steps button.active{border-color:#4b9686;background:#173a35;box-shadow:0 2px 12px #00000018}
+.route .step-number{width:21px;height:21px;flex-basis:21px;font-size:10px}
+.chapter-kicker{font-size:10px;letter-spacing:.16em;font-weight:650;text-transform:uppercase;color:var(--teal);margin-bottom:9px;line-height:1.4}
+.page-heading{margin-bottom:22px}.page-heading h2{font-size:clamp(24px,2.6vw,30px);line-height:1.25;letter-spacing:-.035em}.page-heading p{font-size:13px;line-height:1.7;margin-top:8px;max-width:82ch;color:#a9bdd0}
+.settings{padding:13px 15px;margin-bottom:19px;border:1px solid #2c4257;border-radius:12px;background:#111f2e;gap:12px 24px}
+.setting>span{font-size:11px;color:#b1c3d4}.setting button{min-width:38px;padding:6px 10px}.setting button[aria-pressed=true]{background:#1a3f39;border-color:#53b9a2;color:#79ebd3}
+button{transition:background .15s,border-color .15s,box-shadow .15s}.primary{box-shadow:0 3px 16px #54ddc415}
+.stage-card{box-shadow:0 10px 28px #00000012;border-color:#30465a;background:linear-gradient(135deg,#13202f 0%,#101b29 100%)}
+.content-pad{padding:23px}.panel{background:#132333;border-color:#405970}
+.mini-label{letter-spacing:.075em}.math{font-variant-numeric:tabular-nums}.math sub{vertical-align:sub}.math sup{vertical-align:super}
+.legend{font-size:11px;gap:10px 20px;line-height:1.6}.legend i{width:19px;height:3px;flex-shrink:0}.legend span{gap:7px}
+.reference{line-height:1.8;color:#9bafc2}.reference a{text-decoration:none;border-bottom:1px solid #57789b50}.reference a:hover{border-color:var(--blue)}
+.derivation{border:1px solid #31485e;border-radius:13px;background:#101d2a;margin-top:22px;padding:0 17px;overflow:hidden}
+.derivation>summary{padding:17px 0;color:#b8cddd;font-size:12px;font-weight:550}.derivation[open]>summary{border-bottom:1px solid #2f475d;margin-bottom:12px}
+.proof{gap:12px;padding:2px 0 18px}.proof-step{padding:18px;border-color:#344d64;background:#132434}.proof-step h3{font-size:14px;line-height:1.5}.proof-step p{line-height:1.8}.proof-step .proof-number{color:var(--teal);border-color:#497267}.proof>.reference{padding:2px 0}
+.bottom-nav{margin-top:25px;padding-top:19px}.bottom-nav>span{font-size:11px;letter-spacing:.08em}.bottom-nav button{padding:10px 15px}
+/* Major groups have stronger edges; internal explanations use quieter dividers. */
+.borrower-method>h3{font-size:22px;margin-bottom:18px}.borrower-derivation-step{border-color:#416078}
+.borrower-derivation-step>header h4{font-size:20px;letter-spacing:-.025em}.foundation-label{letter-spacing:.01em}
+.normal-model-assumption,.factor-scale-target{border-color:#49647c;background:#81abff05}
+.normal-moment-proof{background:#0c1c2a;border-color:#3f6179}.borrower-model-notes{line-height:1.8}
+.paired-transform-purpose p{line-height:1.75}.probability-scale-panel{background:#102234}
+.one-loan-card .exposure{background:#81abff05}.branch{background:#54ddc406}.branch.default{background:#fb929b07}
+.loan-portfolio-link{background:transparent;border-color:#38566b}
+.portfolio-stats>div{background:#14283a}.portfolio-loss-case{background:#102131}.portfolio-loss-case.multiple{background:#c1a0ff04}
+.portfolio-additivity{background:#54ddc406}.portfolio-scenario-caption{color:#adc2d5}
+.dependence-outcomes{border-color:#37546d;background:#102131}.dependence-outcomes h3{font-size:16px}.dependence-outcomes .joint-outcome>span{font-size:11px}
+.copula-role{background:#c1a0ff08;border-color:#9c7cc1}.copula-case>span{font-size:13px}.copula-case>small{font-size:11px}.copula-case>strong{font-size:31px}
+.inline-common-factor>.section-connector{padding:21px 0;margin:5px 0;color:var(--purple)}.factor-section-heading{margin-bottom:19px}.factor-section-heading h3{font-size:25px}
+.factor-construction{background:#101f2d;border-color:#47637d}.factor-construction>header h4{font-size:21px;letter-spacing:-.025em}.factor-input-assumptions{padding-top:8px;padding-bottom:18px}
+.factor-general-result{background:#12302f36;border-color:#507b74}.factor-normal-proof{background:transparent}
+.factor-borrower-bridge>header h4,.factor-pd-calculation>h4{font-size:21px;letter-spacing:-.025em}
+.factor-scale-conversion{background:#81abff04;border-color:#426884}.factor-conditioning-box{background:#c1a0ff04;border-color:#9274b4}
+.factor-conditioned-view{background:#0e1b2b;border-color:#534a70}.factor-conditional-variable-note{line-height:1.8}
+.factor-conditional-pd-intro{background:#c1a0ff05}.factor-default-algebra{background:#122637}
+.factor-pd-value{padding:13px 16px;border-left:3px solid var(--red);background:#fb929b05;border-radius:0 10px 10px 0}
+.conditional-loss-head h3,.loss-unconditional-head h3,.loss-mixture-frame h3{letter-spacing:-.03em}
+.loss-count-story{border-left:2px solid #536b85;padding-left:14px}.loss-count-story h5{margin-top:0}
+.loss-count-distribution,.loss-count-draw{background:#102333;border-color:#44637e}.loss-count-example-prob{background:#f5c47704}
+.loss-mixture-frame{background:#c1a0ff04;border-color:#8c73ae;border-radius:18px}.loss-j-value-step{background:#122234;border-color:#456784}
+.loss-hist-axes{background:#0c1b29;border-radius:10px;border:1px solid #314a62;padding:13px 16px}.loss-hist-readout{border-color:#324b62}
+.capital-loss-plot{background:#0e1c2b;border-color:#3b5670}.capital-coverage-assumption{background:transparent;border:0;border-left:2px solid #4f9b89;border-radius:0;padding:7px 14px}
+.capital-cutoff-readout>div{background:#54ddc405}.capital-cutoff-readout>div:last-child{background:#f5c47705}.capital-risk-case{background:#132437}.capital-risk-case.selected{background:#c1a0ff10}
+.capital-return-card{background:linear-gradient(135deg,#152638,#111c2b)}.capital-charge-calculation{background:#c1a0ff06}
+/* The overview remains a quiet map with clearly clickable topics. */
+.risk-mindmap{background-color:#0e1b28}.mind-node{box-shadow:0 6px 18px #00000020}.mind-node:hover{box-shadow:0 8px 25px #00000030}.mind-value{font-variant-numeric:tabular-nums}
+@media(min-width:1100px){.shell{padding-left:38px;padding-right:38px}.route-steps button{font-size:12px;padding:10px}.route .step-number{width:23px;height:23px;flex-basis:23px}}
+@media(max-width:859px){.route{align-items:stretch;gap:12px}.route .route-home{align-self:center}.route-steps{grid-template-columns:repeat(3,minmax(0,1fr))}.route-steps button{padding:8px 7px}.shell{padding:21px 22px}.content-pad{padding:20px}.settings{gap:10px 19px}}
+@media(max-width:600px){.shell{padding:17px 15px 24px}.masthead{gap:8px}.draft{font-size:9px}.intro{margin:19px 0 17px}.intro h1{font-size:25px}.route{display:block;margin-bottom:22px;padding-bottom:13px}.route .route-home{margin-bottom:9px;padding:5px 8px!important;border-color:transparent;background:transparent}.route-steps{gap:5px}.route-steps button{font-size:11px;padding:8px 6px}.chapter-kicker{font-size:9px;margin-bottom:7px}.page-heading h2{font-size:25px}.page-heading p{font-size:12px}.content-pad{padding:16px}.settings{padding:12px;gap:13px}.setting{gap:5px}.setting>span{width:100%;margin-bottom:2px}.setting button{font-size:11px}.derivation{padding:0 12px}.proof-step{padding:13px}.borrower-derivation-step>header h4{font-size:18px}.factor-section-heading h3{font-size:23px}.factor-construction>header h4,.factor-borrower-bridge>header h4,.factor-pd-calculation>h4{font-size:19px}.legend{gap:7px 12px;font-size:10px}.copula-case>strong{font-size:25px}.copula-case>span{font-size:11px}.loss-hist-axes{padding:12px}.bottom-nav button{padding:10px 11px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+
+/* Keep conditional moments aligned and small comparison charts legible. */
+.factor-conditioned-view .factor-conditional-state .factor-conditional-moments>span{display:flex;justify-content:space-between;gap:15px;align-items:baseline;font-size:11px}
+.factor-conditioned-view .factor-conditional-moments b{display:block;margin:0;flex-shrink:0}
+.factor-borrower-views .plot .tick,.factor-conditioned-plot .plot .tick{font-size:15px}
+.factor-borrower-views .plot .axis-label,.factor-conditioned-plot .plot .axis-label{font-size:15px}
+.factor-borrower-views .plot .small-label,.factor-conditioned-plot .plot .small-label{font-size:14px}
+@media(max-width:600px){.factor-borrower-views .plot .tick,.factor-conditioned-plot .plot .tick{font-size:18px}.factor-borrower-views .plot .axis-label,.factor-conditioned-plot .plot .axis-label{font-size:18px}.factor-borrower-views .plot .small-label,.factor-conditioned-plot .plot .small-label{font-size:16px}}
+
+.loan-pd-origin{font-size:12px;line-height:1.8;color:#b4c9da;padding:10px 13px;margin:0 0 18px;border-left:2px solid var(--blue);background:#81abff04}
+
+.site-back{font-size:11px;color:#a6bfd1;text-decoration:none;line-height:1.5;text-align:right}.site-back:hover{color:var(--teal);text-decoration:underline}@media(max-width:500px){.site-back{font-size:10px;max-width:145px}}
+
+.reference>span{display:inline-block;margin:3px 12px 3px 0}

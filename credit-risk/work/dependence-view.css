@@ -1,0 +1,65 @@
+.copula-inputs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.copula-inputs>div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 17px;border:1px solid #4c6f92;border-radius:10px;background:#81abff06;min-width:0}
+.copula-inputs small{font-size:11px;color:#b1c5d8}
+.copula-inputs strong{font-size:26px;line-height:1.3;font-weight:550;color:var(--blue);white-space:nowrap}
+.copula-inputs sub{font-size:.6em}
+.copula-input-arrows{display:grid;grid-template-columns:1fr 1fr;text-align:center;color:var(--blue);font-size:25px;line-height:1.2;padding:5px 0}
+.copula-role{display:flex;align-items:center;justify-content:space-between;gap:12px 22px;padding:16px 18px;border:1px solid #9276b7;border-radius:11px;background:#c1a0ff09}
+.copula-role small{display:block;font-size:10px;color:#bda9d8;margin-bottom:5px}
+.copula-role b{display:block;font-size:17px;font-weight:550;color:var(--purple)}
+.copula-role .math{font-size:25px;color:#e1d5f2;line-height:1.4}
+.copula-case-heading{display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;margin:20px 0 10px;font-size:11px;color:#bba7d6}
+.copula-case-heading small{font-size:11px;color:var(--muted)}
+.copula-cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+button.copula-case{text-align:left;min-width:0;padding:14px 16px;border:1px solid #5e5577;background:#c1a0ff03;border-radius:10px}
+button.copula-case:hover{border-color:#b59bcf;background:#c1a0ff0c}
+button.copula-case[aria-pressed=true]{border-color:var(--purple);background:#c1a0ff11;box-shadow:inset 0 3px 0 #c1a0ff;color:var(--text)}
+.copula-case>span{display:block;font-size:12px;line-height:1.35;font-weight:550;color:#d7c8e9}
+.copula-case>small{display:block;font-size:10px;color:var(--muted);margin:4px 0 10px}
+.copula-case>strong{display:block;font-size:29px;color:var(--red);line-height:1.2;font-weight:550}
+.copula-case>em{display:block;font-style:normal;font-size:10px;color:#a9bbcd;margin-top:7px}
+.copula-selected-arrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;text-align:center;color:var(--purple);font-size:26px;line-height:1.2;padding:9px 0}
+.dependence-visual{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:15px;align-items:start}
+.dependence-visual .plot-wrap{padding:9px 0 0;min-width:0}
+.dependence-visual .chart-note{font-size:10px;text-align:center;min-height:22px}
+.dependence-visual .scatter-chart{height:auto;max-height:none}
+.dependence-visual .legend{gap:12px;font-size:10px;margin-top:2px}
+.dependence-visual .plot-mode button{font-size:10px;padding:6px 8px}
+.dependence-visual .dependence-draw-note{font-size:9px;text-align:center;color:#8fa5bb;margin:11px 0 0}
+.dependence-outcomes{padding:15px;min-width:0;background:#111e2c}
+.dependence-outcomes h3{font-size:15px;font-weight:550;margin-bottom:13px}
+.dependence-outcomes .joint-grid{gap:8px;margin:0}
+.dependence-outcomes .joint-outcome{padding:12px 10px;border-radius:8px}
+.dependence-outcomes .joint-outcome>span{font-size:10px;white-space:nowrap}
+.dependence-outcomes .joint-outcome>strong{font-size:24px;margin-top:7px}
+.marginal-check{border-top:1px solid #3b576b;padding-top:12px;margin-top:14px}
+.marginal-check>small{display:block;font-size:11px;color:var(--teal);margin-bottom:7px}
+.marginal-check>div{font-size:12px;font-variant-numeric:tabular-nums;color:#bdcddd;margin-top:6px;white-space:nowrap}
+.marginal-check>div>span{display:inline-block;color:var(--blue);font-weight:600;width:21px}
+.marginal-check b{font-weight:550;color:var(--teal);margin-left:5px}
+.marginal-check>p{font-size:9px;color:var(--muted);margin-top:8px}
+.copula-summary{display:flex;align-items:center;justify-content:space-between;gap:7px 16px;flex-wrap:wrap;margin-top:20px;padding-top:15px;border-top:1px solid #3c5268}
+.copula-summary b{font-size:12px;font-weight:550}
+.copula-summary span{font-size:11px;color:var(--muted)}
+.dependence-card .model-next{margin-top:15px}
+.inline-common-factor{scroll-margin-top:20px}
+.inline-common-factor>.section-connector{margin:19px 0 15px;color:var(--purple)}
+.factor-section-heading{margin-bottom:16px}
+.factor-section-heading h3{font-size:23px;font-weight:600}
+.factor-section-heading p{font-size:12px;color:var(--muted);margin-top:7px}
+.factor-context{display:flex;align-items:center;justify-content:space-between;gap:11px 18px;flex-wrap:wrap;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid #3d5268}
+.factor-context>span{font-size:11px;color:#b3a1cf}
+.factor-context>span>b{color:var(--purple);font-weight:550}
+.factor-context .setting{margin:0}
+.common-factor-card .two-col.cc{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start;gap:14px}
+.common-factor-card .plot-wrap{padding:10px 0 0}
+.common-factor-card .panel{padding:15px}
+.common-factor-card .model-stats{margin-top:0;gap:8px}
+.common-factor-card .model-stats>div{padding:11px}
+.common-factor-card .model-stats strong{font-size:25px}
+.common-factor-card .model-stats small{font-size:10px}
+.common-factor-card .legend{font-size:10px;gap:10px}
+.common-factor-card .model-strip .math{font-size:20px}
+@media(max-width:800px){.common-factor-card .two-col.cc{grid-template-columns:1fr}.common-factor-card .plot-wrap{max-width:570px;width:100%;margin:auto}.factor-section-heading h3{font-size:22px}}
+@media(max-width:760px){.copula-inputs>div{display:block;padding:12px 14px}.copula-inputs strong{display:block;font-size:25px;margin-top:6px}.copula-role{display:block;padding:15px}.copula-role .math{margin-top:11px;font-size:25px}.copula-case>span{font-size:11px}.copula-case>strong{font-size:26px}button.copula-case{padding:12px}.dependence-visual{grid-template-columns:1fr}.dependence-visual .plot-wrap{max-width:540px;width:100%;margin:auto}.dependence-outcomes .joint-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.marginal-check>div{display:inline-block;margin-right:22px}.dependence-outcomes .joint-outcome>strong{font-size:24px}.dependence-visual .scatter-chart .tick{font-size:12px}}
+@media(max-width:500px){.copula-inputs{gap:10px}.copula-inputs small{font-size:10px}.copula-role .math{font-size:22px}.copula-case-heading{margin-top:17px}.copula-cases{gap:7px}button.copula-case{padding:11px 9px}.copula-case>span{font-size:10px;min-height:27px}.copula-case>strong{font-size:24px}.copula-case>em{font-size:9px;line-height:1.4;min-height:25px}.dependence-outcomes .joint-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.marginal-check>div{display:block;margin-right:0}.dependence-visual .scatter-chart .tick{font-size:15px}.dependence-visual .scatter-chart .small-label{font-size:12px}.dependence-visual .scatter-chart .axis-label{font-size:13px}}

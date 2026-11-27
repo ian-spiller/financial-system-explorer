@@ -19,6 +19,14 @@ The existing site URL always opens the current published version.
 
 The central **Interest rates** view connects saving supply and financing demand to natural and policy rates, market references and required returns. Bond and stock valuation open from relevant cards. Shared Neutral, Cooling and Supporting scenarios update the connected examples.
 
+## Credit Risk Explorer
+
+**[Open Credit Risk Explorer](https://ian-spiller.github.io/financial-system-explorer/credit-risk/)**
+
+A standalone extension from the Commercial banks card: firm asset values → individual PD → dependence and a common factor → portfolio losses → economic capital. It uses its own one-year teaching inputs; the bank-pricing card and this module do not share scenario settings.
+
+[Model assumptions, sources and reproduction](credit-risk/README.md). The module links back to the financial-system map.
+
 ## Use the map
 
 Click or tap a participant or Interest rates. Follow the contextual links to related calculations. Tab moves between controls; Enter or Space activates them; Escape closes a dialog. Direct links such as #banks, #firms, #funds, #state, #cb, #households and #rates open the corresponding view with its initial assumptions.
@@ -47,6 +55,8 @@ Run the model checks with Node.js 20+ and Python 3.10+:
 
 - node scripts/check.mjs
 - python scripts/check-html.py
+
+The Node check also runs the Credit Risk Explorer checks. Its independent numerical audit can be run separately; see [the module README](credit-risk/README.md).
 
 Checks cover cross-card pricing scenarios, financial identities, portfolio optimization and attribution, routing, local assets and rendered HTML. Browser review complements these checks.
 

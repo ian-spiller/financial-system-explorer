@@ -1,0 +1,127 @@
+.conditional-loss-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px 20px;flex-wrap:wrap;margin-bottom:18px}
+.conditional-loss-head small,.loss-unconditional-head>small{display:block;font-size:11px;color:var(--purple);margin-bottom:6px}
+.conditional-loss-head h3{font-size:21px;line-height:1.4;font-weight:550;margin:0}
+.conditional-loss-head>span{font-size:11px;color:var(--muted)}
+.loss-economy-picker{border:1px solid #7d669c;border-radius:11px;background:#c1a0ff06;padding:15px 17px;margin-bottom:22px}
+.loss-economy-picker>p{font-size:12px;line-height:1.7;color:#bfccdc;margin:0 0 11px}
+.loss-economy-picker .scenario-choices{margin-bottom:12px}
+.loss-economy-picker>.math{font-size:28px;color:var(--purple)}
+.loss-journey-step h4{font-size:18px;line-height:1.5;font-weight:550;margin:0 0 10px;display:flex;align-items:baseline;gap:10px}
+.loss-journey-step h4 i{font-size:12px;font-style:normal;color:var(--teal);border:1px solid #47746e;border-radius:50%;width:27px;height:27px;flex-shrink:0;display:inline-grid;place-items:center;align-self:center}
+.loss-journey-step>p{font-size:12px;line-height:1.7;color:#b9cbdc;margin:8px 0 13px}
+.loss-indicator-outcomes{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:13px 0}
+.loss-indicator-outcomes>div{border:1px solid #486d70;border-radius:10px;background:#54ddc405;padding:12px 15px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 12px}
+.loss-indicator-outcomes>div>span{font-size:12px;color:#b5c8d9;grid-column:1/-1}
+.loss-indicator-outcomes .math{font-size:26px;color:var(--teal)}
+.loss-indicator-outcomes b{font-size:23px;font-weight:550;color:var(--teal)}
+.loss-indicator-outcomes>.default{border-color:#a16b7e;background:#fb929b06}
+.loss-indicator-outcomes>.default .math,.loss-indicator-outcomes>.default b{color:var(--red)}
+.loss-journey-arrow{text-align:center;font-size:28px;line-height:1;color:var(--purple);padding:8px 0 18px}
+.loss-count-equations{padding:13px 16px;border:1px solid #5b718a;border-radius:10px;background:#81abff05;display:flex;gap:10px 35px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.loss-count-equations .math{font-size:25px;line-height:1.6}
+.loss-count-mean{border-left:2px solid var(--teal);padding:9px 14px;margin:14px 0 18px;background:#54ddc404}
+.loss-count-mean>span{font-size:11px;color:#96cac2;display:block;margin-bottom:4px}
+.loss-count-mean .math{font-size:25px;color:var(--teal)}
+.loss-count-mean>small{font-size:11px;color:#a7c0ce;display:block;margin-top:6px}
+.loss-count-mean .loss-count-numeric{font-size:27px;margin-top:5px}
+.loss-count-story{margin:16px 0 13px}
+.loss-count-story h5{font-size:15px;font-weight:550;color:#c5d5e5;margin:0 0 6px}
+.loss-count-story p{font-size:12px;line-height:1.75;color:#b9cbdc;margin:0}
+.loss-count-distribution .loss-chart-explanation{font-size:11px;line-height:1.75;color:#afc4d7;margin:0 0 12px}
+.loss-count-example-prob{border-top:1px solid #4d5c74;padding-top:11px;margin-top:12px}
+.loss-count-example-prob .math{font-size:21px;color:var(--amber)}
+.loss-count-example-prob p{font-size:11px;line-height:1.7;color:#c3beae;margin:7px 0 0}
+.loss-count-draw .loss-simulation-method{font-size:11px;line-height:1.75;color:#b8cadb;margin:0 0 12px}
+.loss-count-draw .loss-simulation-result{padding-top:10px;border-top:1px solid #3c566e;color:#e3c991}
+.loss-simulation-result b{font-weight:550}
+.loss-count-visual{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:15px;align-items:start}
+.loss-count-distribution,.loss-count-draw{border:1px solid #4d647c;border-radius:11px;background:#112232;padding:13px;min-width:0}
+.loss-count-distribution h5{font-size:13px;font-weight:550;color:var(--purple);line-height:1.5;margin:0 0 9px}
+.loss-count-distribution>.plot{width:100%;height:auto;max-height:none}
+.loss-count-distribution .legend{font-size:10px;gap:9px 13px}
+.loss-count-distribution .plot .axis-label{font-size:14px}
+.loss-count-distribution .plot .tick{font-size:13px}
+.loss-count-distribution .data-note{font-size:10px;line-height:1.65}
+.loss-count-draw>header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:#b9cede;margin-bottom:12px}
+.loss-count-draw>header strong{font-size:20px;font-weight:550;color:var(--amber)}
+.loss-count-draw>.borrowers{padding:10px;gap:3px}
+.loss-count-draw>p{font-size:11px;line-height:1.7;color:#a9bed1;margin:12px 0 0}
+.loss-severity{border:1px solid #6d7758;border-radius:10px;background:#f5c47705;padding:13px 16px;margin:12px 0}
+.loss-severity>.math{font-size:24px}
+.loss-severity>span{font-size:11px;color:#b2b8a9;display:block;margin-top:6px}
+.loss-count-to-euros{font-size:29px;line-height:1.6;color:var(--amber);margin:13px 0}
+.loss-conditional-results{display:grid;grid-template-columns:1.1fr 1fr;gap:13px;margin:13px 0 3px}
+.loss-conditional-results>div{border:1px solid #4a857e;border-radius:11px;padding:14px;background:#54ddc405;min-width:0}
+.loss-conditional-results small{font-size:12px;color:#a8d1c8;display:block;margin-bottom:8px}
+.loss-conditional-results .math{font-size:20px;line-height:1.6}
+.loss-conditional-results strong{display:block;font-size:32px;font-weight:550;line-height:1.5;color:var(--teal);margin-top:7px}
+.loss-conditional-results>div>span{display:block;font-size:10px;color:#a0c0bd;margin-top:3px}
+.loss-conditional-results>.realized{border-color:#9b7b4e;background:#f5c47705}
+.loss-conditional-results>.realized strong{color:var(--amber)}
+.loss-conditional-results>.realized small{color:#d4c6ab}
+.loss-mixture-bridge{display:flex;gap:17px;align-items:flex-start;padding:25px 17px}
+.loss-mixture-bridge>span{font-size:32px;color:var(--purple);line-height:1.1}
+.loss-mixture-bridge>div{min-width:0}
+.loss-mixture-bridge h3{font-size:21px;line-height:1.4;font-weight:550;margin:0 0 8px}
+.loss-mixture-bridge p{font-size:12px;line-height:1.75;color:#b5c9dc;margin:9px 0}
+.loss-mixture-bridge .math{font-size:27px;line-height:1.8;color:var(--purple);margin:13px 0}
+.loss-mixture-bridge .loss-stage-link{display:block;font-size:12px;color:var(--purple);margin-bottom:8px}
+.loss-mixture-bridge h4{font-size:16px;font-weight:550;line-height:1.5;margin:20px 0 8px;color:#c7d5e6}
+.loss-dependence-map{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:11px;align-items:stretch;margin:18px 0 23px}
+.loss-dependence-map>article{padding:13px 15px;border:1px solid #76628f;border-radius:11px;background:#c1a0ff05;min-width:0}
+.loss-mixture-bridge .loss-dependence-map h4{margin:0 0 9px;color:var(--purple);font-size:15px}
+.loss-mixture-bridge .loss-dependence-map p{font-size:11px;margin:8px 0;line-height:1.7}
+.loss-mixture-bridge .loss-dependence-map .math{font-size:22px;margin:9px 0;line-height:1.6}
+.loss-dependence-map article>span{display:block;font-size:11px;color:#c6b7d4;line-height:1.7;margin-top:11px}
+.loss-dependence-map article>span>b{color:var(--red);font-size:17px;font-weight:550;margin-left:5px}
+.loss-map-arrow{align-self:center;text-align:center;font-size:27px;font-weight:400;color:var(--purple)}
+.loss-mixture-average{padding:13px 16px;border:1px solid #4b7f78;border-radius:11px;background:#54ddc404;margin-top:17px}
+.loss-mixture-average>small{font-size:11px;color:#98c7bf;display:block}
+.loss-mixture-bridge .loss-mixture-average .math{font-size:24px;color:var(--teal);margin:6px 0}
+.loss-mixture-bridge .loss-mixture-average p{font-size:11px;margin:8px 0 0;color:#acc6c2}
+.loss-unconditional-head{padding-bottom:15px;margin-bottom:17px;border-bottom:1px solid #3e536a}
+.loss-unconditional-head h3{font-size:23px;font-weight:550;line-height:1.4;margin:0 0 6px}
+.loss-unconditional-head p{font-size:12px;line-height:1.7;color:#afc3d8;margin:0}
+.loss-mixture-bridge.loss-mixture-frame{display:block;border:1px solid #806b9c;border-radius:13px;background:#c1a0ff04;padding:18px 20px;margin:23px 0}
+.loss-transition-label{display:block;font-size:12px;color:var(--purple);margin-bottom:8px}
+.loss-mixture-frame h3{color:#d0b9f0}
+.loss-mixture-steps{font-size:12px;line-height:1.7;color:#bdc9da;padding-left:22px;margin:12px 0 17px}
+.loss-mixture-steps li{padding:4px 0 4px 3px}
+.loss-mixture-steps li::marker{color:var(--purple);font-weight:550}
+.loss-mixture-event{padding:12px 0;border-top:1px solid #584866;border-bottom:1px solid #584866;margin:14px 0}
+.loss-mixture-event>small{font-size:11px;color:#c1acd9;display:block}
+.loss-mixture-frame .loss-mixture-event .math{font-size:25px;line-height:1.6;margin:6px 0 0}
+.loss-mixture-comparison{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:13px;align-items:stretch;margin:15px 0}
+.loss-mixture-comparison article{padding:10px 13px;background:#c1a0ff06;border-left:2px solid #a183c1;min-width:0}
+.loss-mixture-comparison>span{align-self:center;font-size:26px;text-align:center;color:var(--purple)}
+.loss-mixture-frame .loss-mixture-comparison h4{font-size:14px;font-weight:550;margin:0 0 7px;color:#ccbadf}
+.loss-mixture-frame .loss-mixture-comparison .math{font-size:23px;line-height:1.6;margin:7px 0}
+.loss-mixture-comparison strong{font-size:27px;line-height:1.5;font-weight:550;color:var(--purple);display:block}
+.loss-mixture-frame .loss-mixture-comparison p{font-size:11px;line-height:1.6;margin:7px 0 0;color:#b6c0d1}
+.loss-j-probability-step,.loss-j-value-step{border:1px solid #735b91;border-radius:10px;padding:13px 16px;margin-top:17px;background:#c1a0ff05}
+.loss-mixture-frame .loss-j-probability-step h4,.loss-mixture-frame .loss-j-value-step h4{font-size:16px;color:#d1bce9;margin:0 0 8px}
+.loss-mixture-frame .loss-j-probability-step p,.loss-mixture-frame .loss-j-value-step p{font-size:12px;line-height:1.75;margin:8px 0}
+.loss-mixture-frame .loss-j-probability-step .math{font-size:27px;margin:11px 0}
+.loss-j-probability-step>span{display:block;font-size:11px;color:#bdacd1;margin-top:8px}
+.loss-j-flow-arrow,.loss-j-graph-arrow{text-align:center;font-size:29px;line-height:1;color:var(--purple);padding:12px 0 0}
+.loss-j-value-step{margin-top:12px;border-color:#5f7995;background:#81abff04}
+.loss-mixture-frame .loss-j-value-step>.math{font-size:26px;color:var(--blue);line-height:1.6;margin:8px 0}
+.loss-j-plot-mapping{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);gap:12px;align-items:center;padding:12px 0;border-top:1px solid #40556e;border-bottom:1px solid #40556e;margin:14px 0}
+.loss-j-plot-mapping small{font-size:11px;color:#a9bfd6;display:block}
+.loss-mixture-frame .loss-j-plot-mapping .math{font-size:25px;color:var(--blue);margin:6px 0 0}
+.loss-j-plot-mapping>b{text-align:center;font-size:27px;color:var(--blue);font-weight:400}
+.loss-j-value-step>small{display:block;font-size:11px;color:#a5b8cf;line-height:1.7;margin-top:9px}
+.loss-j-graph-arrow{padding:0 0 19px;margin-top:-8px}
+.loss-hist-axes{display:grid;grid-template-columns:1fr 1fr;gap:13px 22px;border-top:1px solid #3c556b;border-bottom:1px solid #3c556b;padding:12px 0;margin:8px 0 14px;font-size:12px;line-height:1.75;color:#b5c9da}
+.loss-hist-axes b{font-weight:550;color:#d4e0eb}
+.loss-hist-comparison{font-size:12px;line-height:1.75;color:#b4c9dc;margin:12px 0 19px;padding-bottom:14px;border-bottom:1px solid #3b526b}
+.loss-hist-comparison b{font-weight:550}
+.loss-hist-readout h4{font-size:16px;line-height:1.5;font-weight:550;margin:0 0 7px}
+.loss-hist-readout p{font-size:12px;line-height:1.75;color:#b7cadd;margin:0 0 13px}
+.hist-card .distribution-summary .loss-mean-calculation{font-size:17px;line-height:1.7;color:#b3d4cf;margin-top:8px}
+.hist-card .distribution-summary .sub{font-size:11px;line-height:1.7;margin-top:7px}
+@media(max-width:760px){.loss-count-visual{grid-template-columns:1fr}.loss-count-distribution,.loss-count-draw{width:100%;max-width:590px;margin:auto}.loss-conditional-results{grid-template-columns:1fr}.loss-count-to-euros{font-size:25px}.loss-economy-picker>.math{font-size:24px}.loss-severity>.math{font-size:22px}.loss-mixture-bridge{padding:20px 5px;gap:10px}.loss-mixture-bridge .math{font-size:23px}.loss-count-equations .math{font-size:23px}}
+@media(max-width:760px){.loss-dependence-map{grid-template-columns:1fr;gap:10px}.loss-map-arrow{transform:rotate(90deg)}.loss-count-mean .loss-count-numeric{font-size:25px}.loss-mixture-bridge .loss-mixture-average .math{font-size:22px}}
+@media(max-width:760px){.loss-mixture-bridge.loss-mixture-frame{padding:15px}.loss-mixture-comparison{grid-template-columns:1fr;gap:10px}.loss-mixture-comparison>span{transform:rotate(90deg)}.loss-hist-axes{grid-template-columns:1fr;gap:8px}.hist-card .distribution-summary{grid-template-columns:1fr}.hist-card .distribution-summary>.metric{padding:14px}.hist-card .distribution-summary .loss-mean-calculation{font-size:19px}}
+@media(max-width:760px){.loss-mixture-frame .loss-j-probability-step .math{font-size:23px}.loss-mixture-frame .loss-j-value-step>.math{font-size:23px}.loss-j-plot-mapping{grid-template-columns:1fr;gap:8px}.loss-j-plot-mapping>b{transform:rotate(90deg)}.loss-j-probability-step,.loss-j-value-step{padding:12px}}
+@media(max-width:500px){.conditional-loss-head h3{font-size:19px}.loss-journey-step h4{font-size:16px}.loss-indicator-outcomes{gap:8px}.loss-indicator-outcomes>div{padding:11px}.loss-indicator-outcomes .math{font-size:23px}.loss-indicator-outcomes b{font-size:19px}.loss-economy-picker{padding:12px}.loss-economy-picker>.math{font-size:21px}.loss-count-mean .math{font-size:21px}.loss-severity>.math{font-size:20px}.loss-count-to-euros{font-size:22px}.loss-conditional-results .math{font-size:19px}.loss-conditional-results strong{font-size:29px}.loss-mixture-bridge .math{font-size:20px}}

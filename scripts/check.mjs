@@ -501,3 +501,6 @@ run('setPolicyStance("neutral")');
  run('Object.assign(systemLesson,'+JSON.stringify(savedObj.s)+');Object.assign(fundsMarkowitzUi,'+JSON.stringify(savedObj.ui)+');Object.assign(fundsUniverseUi,'+JSON.stringify(savedObj.u)+');Object.assign(fundsAllocationUi,'+JSON.stringify(savedObj.a)+')');
  if(!process.argv.includes('--views'))console.log('PASS: '+cases+' whole-portfolio attribution cases, unchanged policy benchmark, factor separation and costs deducted once.');
 }
+
+// The Banks extension keeps its own numerical and rendering checks.
+if(!process.argv.includes('--views'))await import('../credit-risk/scripts/check.mjs');

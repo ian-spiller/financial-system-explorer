@@ -1,0 +1,15 @@
+.one-loan-card .branch .amounts{align-items:center}
+.one-loan-card .branch:not(.default) .amounts b{font-size:25px;line-height:1}
+.one-loan-card .branch.default .amounts{margin-top:11px;padding-top:10px}
+.one-loan-card .branch.default .amounts b{font-size:16px}
+.loan-recovery-bar{display:grid;overflow:hidden;border:1px solid #80606e;border-radius:6px;min-height:31px;margin-top:13px;font-size:11px;line-height:1.4;text-align:center}
+.loan-recovery-bar>span{padding:7px 5px;background:#284253;color:#c0d4e4;display:grid;place-items:center}
+.loan-recovery-bar>span+span{background:#55313d;color:#ffb5bb;border-left:1px solid #ad7180}
+.loan-average-bridge{margin-top:19px;padding-top:16px;border-top:1px solid #3b566d;text-align:center}
+.loan-average-bridge>small{display:block;font-size:11px;color:#9fbad0;margin-bottom:7px}
+.loan-average-bridge .math{font-size:26px;line-height:1.7;color:#d1e1ee}
+.loan-average-arrow{text-align:center;font-size:25px;line-height:1;color:var(--teal);margin:7px 0}
+.one-loan-card .big-equation{margin-top:0;border-color:#447b75;background:#54ddc407}
+.one-loan-card .equation-term.teal strong{color:var(--teal)}
+@media(max-width:760px){.loan-average-bridge .math{font-size:24px}.loan-recovery-bar{font-size:11px}.one-loan-card .branch.default .amounts b{font-size:16px}}
+@media(max-width:440px){.loan-average-bridge{text-align:left;padding-top:13px;margin-top:15px}.loan-average-bridge .math{font-size:21px}.loan-average-bridge>small{font-size:10px}.loan-recovery-bar{font-size:10px}.one-loan-card .branch.default .amounts b{font-size:14px}}
