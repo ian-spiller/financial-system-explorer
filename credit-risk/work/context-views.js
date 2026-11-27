@@ -41,7 +41,7 @@
       <path class="mind-link teal" d="M350 565H740" marker-end="url(#mind-arrow-teal)"/><text x="548" y="545">Subtract EL</text>
       <path class="mind-link blue feedback" d="M845 615V641Q845 665 821 665H96Q70 665 70 639V368Q70 350 95 350H116Q130 350 130 340" marker-end="url(#mind-arrow-blue)"/><text x="510" y="689">Pricing & limits</text>
       </svg>`;
-    return `<section class="mindmap-viewport" aria-label="Credit risk mind map. Each topic opens its explanation; the map scrolls horizontally on small screens."><div class="risk-mindmap">${edges}${nodeMarkup}</div></section>`;
+    return `<section class="mindmap-viewport" aria-label="Credit risk learning map. Each topic opens its explanation."><div class="risk-mindmap">${edges}${nodeMarkup}</div></section>`;
   }
   const BORROWER = {expectedAssets:100e6,logSd:.20,horizonYears:1};
   function borrowerInput(p=S.p){
@@ -81,6 +81,25 @@
     out+=text(xm,390,`s = ${sd.toFixed(2)}`,'spread-value','text-anchor="middle"');
     out+=text(422,422,'Year-end asset value Vₜ (€m)','axis-label','text-anchor="middle"');
     return svg(out,840,440,`Probability density of year-end firm asset values. The blue vertical line marks expected assets of ${short(BORROWER.expectedAssets)}. The blue bracket shows minus and plus one standard deviation of log relative asset value: Z from minus one to plus one, mapping to ${debtAmount(logBand[0]*1e6)} and ${debtAmount(logBand[1]*1e6)} on the asset axis. The log standard deviation s is ${sd.toFixed(2)}, not an asset-value amount. The red vertical line marks debt of ${debtAmount(b.debt)}. The red area below debt is the modeled one-year PD of ${pct(b.pd,0)}.`).replace('class="plot"','class="plot borrower-density"');
+  }
+  function borrowerMobilePlot(){
+    const b=borrowerInput(),s=BORROWER.logSd,a=BORROWER.expectedAssets/1e6,mu=Math.log(a)-.5*s*s;
+    const min=20,max=200,base=205,px=v=>42+(v-min)/(max-min)*296;
+    const density=v=>Math.exp(-.5*((Math.log(v)-mu)/s)**2)/(v*s*Math.sqrt(2*Math.PI));
+    const peak=density(Math.exp(mu-s*s)),py=y=>base-y/(peak*1.12)*153;
+    const curve=end=>Array.from({length:241},(_,i)=>{const v=min+(end-min)*i/240;return (i?'L':'M')+px(v)+' '+py(density(v));}).join(' ');
+    const area=end=>'M'+px(min)+' '+base+' '+curve(end).replace(/^M/,'L')+' L'+px(end)+' '+base+'Z';
+    const debt=b.debt/1e6,band=[-1,1].map(z=>a*Math.exp(-.5*s*s+s*z));let out='';
+    [40,80,120,160,200].forEach(v=>{out+=line(px(v),52,px(v),base)+text(px(v),225,v,'tick','text-anchor="middle"');});
+    out+='<path d="'+area(max)+'" fill="#81abff16"/><path d="'+area(debt)+'" fill="#fb929b80"/><path d="'+curve(max)+'" fill="none" stroke="'+C.blue+'" stroke-width="2.4"/><path d="'+curve(debt)+'" fill="none" stroke="'+C.red+'" stroke-width="2.8"/>';
+    out+=line(42,base,338,base,'axis')+line(px(a),55,px(a),base,'', 'stroke="'+C.blue+'" stroke-width="1.3" stroke-dasharray="3 4"')+line(px(debt),41,px(debt),base,'','stroke="'+C.red+'" stroke-width="1.3" stroke-dasharray="4 4"');
+    out+=text(42,15,'Probability density of assets','axis-label')+text(px(debt),33,'F = '+debtAmount(b.debt),'debt-label','text-anchor="middle"')+text(px(a),49,'A = '+short(BORROWER.expectedAssets),'mean-value','text-anchor="middle"');
+    out+=text(48,165,'Default: Vₜ < F','default-label')+line(82,171,px(debt-3),py(density(debt-3))-3,'','stroke="'+C.red+'" stroke-width="1"');
+    band.forEach(v=>out+=line(px(v),py(density(v))+4,px(v),base,'','stroke="'+C.blue+'" stroke-dasharray="2 4" opacity=".45"'));
+    out+='<path d="M'+px(band[0])+' 237V244H'+px(band[1])+'V237" fill="none" stroke="'+C.blue+'" stroke-width="1.7"/>';
+    out+=text(px(band[0]),264,'Z = −1','spread-z-label','text-anchor="middle"')+text(px(band[1]),264,'Z = +1','spread-z-label','text-anchor="middle"');
+    out+=text(190,286,'±1 log SD · s = '+s.toFixed(2),'spread-value','text-anchor="middle"')+text(190,315,'Year-end asset value Vₜ (€m)','axis-label','text-anchor="middle"');
+    return svg(out,360,330,'Year-end asset-value density. Expected assets '+short(BORROWER.expectedAssets)+', debt '+debtAmount(b.debt)+'. The red default area is '+pct(b.pd,0)+'. The blue bracket spans Z from minus one to plus one.').replace('class="plot"','class="plot borrower-mobile-density"');
   }
   function borrowerAssetComparisonPlot(){
     const b=borrowerInput(),s=BORROWER.logSd,a=BORROWER.expectedAssets/1e6,mu=Math.log(a)-.5*s*s,min=20,max=200,base=216;
@@ -172,7 +191,7 @@
   function borrower(){
     const b=borrowerInput();
     return heading('From asset values to default probability','A one-year structural model.')+
-      `<section class="stage-card borrower-clean"><div class="borrower-inputs"><div class="debt-presets"><span>Total debt due</span><div>${[.01,.02,.05].map(p=>{const v=borrowerInput(p);return `<button data-p="${p}" aria-pressed="${S.p===p}" title="Total debt ${eur(v.debt)}">${debtAmount(v.debt)}</button>`;}).join('')}</div></div></div><div class="borrower-chart">${borrowerPlot()}</div><div class="borrower-result"><div class="default-rule"><span>Assets &lt; debt</span><b>→</b><strong>Default</strong></div><div class="borrower-pd"><small>Red area · one-year PD</small><output aria-live="polite">${pct(b.pd,0)}</output></div></div></section>`+
+      `<section class="stage-card borrower-clean"><div class="borrower-inputs"><div class="debt-presets"><span>Total debt due</span><div>${[.01,.02,.05].map(p=>{const v=borrowerInput(p);return `<button data-p="${p}" aria-pressed="${S.p===p}" title="Total debt ${eur(v.debt)}">${debtAmount(v.debt)}</button>`;}).join('')}</div></div></div><div class="borrower-chart">${borrowerPlot()}${borrowerMobilePlot()}</div><div class="borrower-result"><div class="default-rule"><span>Assets &lt; debt</span><b>→</b><strong>Default</strong></div><div class="borrower-pd"><small>Red area · one-year PD</small><output aria-live="polite">${pct(b.pd,0)}</output></div></div></section>`+
       borrowerDerivation();
   }
   function creditPortfolio(){

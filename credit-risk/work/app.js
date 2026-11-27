@@ -81,9 +81,9 @@
     const tail=Array.from({length:101},(_,i)=>{const x=-4.5+i*(k+4.5)/100;return`${px(x)},${py(pdf(x,mu,sd))}`;}).join(' ');
     const tailPath=Array.from({length:101},(_,i)=>{const x=-4.5+i*(k+4.5)/100;return`${i?'L':'M'}${px(x)} ${py(pdf(x,mu,sd))}`;}).join(' ');
     out+=`<polygon points="${px(-4.5)},${bottom} ${tail} ${px(k)},${bottom}" fill="#fb929b55"/><path d="${path}" fill="none" stroke="${color}" stroke-width="2.7"/><path d="${tailPath}" fill="none" stroke="${C.red}" stroke-width="2.4"/>`;
-    out+=line(px(mu),top+22,px(mu),bottom,'',`stroke="${color}" stroke-dasharray="3 4" opacity=".7"`)+text(px(mu)+6,top+17,`μ = ${f(mu,3)}, σ = ${f(sd,3)}`,'small-label',`style="fill:${color}"`);
+    out+=line(px(mu),top+22,px(mu),bottom,'',`stroke="${color}" stroke-dasharray="3 4" opacity=".7"`)+text(mu>0?px(mu)-6:px(mu)+6,top+17,`μ = ${f(mu,3)}, σ = ${f(sd,3)}`,'small-label',`text-anchor="${mu>0?'end':'start'}" style="fill:${color}"`);
     out+=line(px(k),top,px(k),bottom,'',`stroke="${C.red}" stroke-dasharray="4 4"`)+line(54,bottom,499,bottom,'axis');
-    out+=text(277,287,'Standardised log asset value · left of k = default','axis-label','text-anchor="middle"');
+    out+=text(277,287,'Credit score Zᵢ · left of k = default','axis-label','text-anchor="middle"');
     out+=text(277,315,`Same debt boundary: k = zꜰ = ${f(k,3)}`,'axis-label',`text-anchor="middle" style="fill:${C.red}"`);
     return svg(out,550,332,conditional?`Density of the conditional random variable Z i given M equals ${S.m}. Mean ${f(mu,3)}, standard deviation ${f(sd,3)}. The unchanged Borrower cutoff k gives a conditional PD of ${prob(q)}.`:`Density of Borrower’s standardised score Z i, before fixing M. Its distribution is N(0,1) and its default area is ${prob(q)}, the same as the asset-value graph.`);
   }
@@ -108,7 +108,7 @@
     out+=line(59,300,569,300,'axis')+line(59,40,59,300,'axis');
     for(let i=0;i<=5;i++){const d=maxDefaults*i/5;out+=text(px(d),322,short(d*DATA.assumptions.ead*DATA.assumptions.lgd),'tick','text-anchor="middle"');}
     out+=text(60,23,log?'Probability of loss range · log scale':'Probability of loss range','axis-label');
-    out+=text(315,capital?408:354,'Portfolio loss L (€)','axis-label','text-anchor="middle"');
+    out+=text(315,capital?432:354,'Portfolio loss L (€)','axis-label','text-anchor="middle"');
     out+=text(Math.min(549,Math.max(90,qx+6)),54,`${pct(S.alpha,1)} cutoff`,'small-label',`text-anchor="${qx>450?'end':'start'}" style="fill:${C.amber}"`);
     out+=text(ex+6,77,'EL','small-label',`style="fill:${C.teal}"`);
     if(capital){
@@ -117,7 +117,7 @@
       out+=`<path d="M${ex+6} 344 L${ex} 350 L${ex+6} 356 M${qx-6} 344 L${qx} 350 L${qx-6} 356" fill="none" stroke="${C.purple}" stroke-width="1.7"/>`;
       out+=text(mid,382,`EC = cutoff − EL = ${short(ec)}`,'axis-label',`text-anchor="middle" style="fill:${C.purple};font-weight:600"`);
     }
-    return svg(out,610,capital?425:370,capital?'The same unconditional portfolio loss distribution as Losses. Green marks expected loss, gold marks the selected loss cutoff, and a purple bracket below the axis spans their difference, the modeled economic capital.':'Unconditional portfolio loss distribution over all economies M, compared with the same portfolio under independent defaults. The horizontal axis is portfolio loss in euros. Green marks the mean loss and gold marks the selected loss percentile.');
+    return svg(out,610,capital?450:370,capital?'The same unconditional portfolio loss distribution as Losses. Green marks expected loss, gold marks the selected loss cutoff, and a purple bracket below the axis spans their difference, the modeled economic capital.':'Unconditional portfolio loss distribution over all economies M, compared with the same portfolio under independent defaults. The horizontal axis is portfolio loss in euros. Green marks the mean loss and gold marks the selected loss percentile.');
   }
   /* CONTEXT_VIEWS */
   function oneLoan(){
@@ -221,7 +221,7 @@
     const ticks=[...new Set([0,1,2,3,4].map(i=>Math.round(i*(bins.length-1)/4)))];
     ticks.forEach(i=>{const b=bins[i],label=i===bins.length-1?'≥'+b.first:width===1?b.first:`${b.first}–${b.end}`;out+=text(px(Math.min(max,b.first+(width-1)/2)),260,label,'tick','text-anchor="middle"');});
     out+=line(54,238,544,238,'axis')+line(px(d.mean),42,px(d.mean),238,'',`stroke="${C.teal}" stroke-width="2" stroke-dasharray="4 4"`)+line(px(d.realized),42,px(d.realized),238,'',`stroke="${C.amber}" stroke-width="2" stroke-dasharray="2 3"`);
-    out+=text(299,292,'Number of defaults K · conditional on the selected M','axis-label','text-anchor="middle"');
+    out+=text(299,292,`Default count K · M = ${S.m}`,'axis-label','text-anchor="middle"');
     return {plot:svg(out,610,310,`Conditional binomial distribution of the number of defaults among ${d.n} borrowers given M equals ${S.m}. Expected count ${d.mean>0&&d.mean<.1?Number(d.mean.toPrecision(3)).toString():f(d.mean,3)}; the simulated example has ${d.realized} defaults. The final bar includes every remaining count.`),lastBin:bins[bins.length-1].first};
   }
   function conditionalLossJourney(){
